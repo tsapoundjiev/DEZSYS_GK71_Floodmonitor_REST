@@ -23,7 +23,7 @@ public class StationController {
 
     @GetMapping("/stations")
     public List<Station> getStations() {
-        return simulationService.generateStations();
+        return simulationService.getAllStations();
     }
 
     @GetMapping("/stations/{id}")
