@@ -9,3 +9,6 @@ build/
 .idea/
 *.iml
 out/
+
+# Vorschaubilder aus dem Claude-Chat (Testdaten, nicht Teil der Abgabe)
+Claude outputs/

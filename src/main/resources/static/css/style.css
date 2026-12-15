@@ -1,0 +1,148 @@
+body {
+    margin: 0;
+    background: #eef1f3;
+    color: #23303a;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+/* Kopf */
+.page-head {
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid #1d6f8a;
+}
+.page-head h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #1d6f8a;
+}
+.page-head p {
+    margin: 2px 0 0;
+    color: #66737c;
+}
+
+h2 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #dde3e7;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+.card p { margin: 0; }
+
+/* Steuerleiste: Beschriftung ueber dem Feld */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 14px;
+}
+
+.controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    color: #66737c;
+}
+
+.controls select,
+.controls input {
+    font: inherit;
+    font-size: 14px;
+    color: #23303a;
+    padding: 5px 6px;
+    border: 1px solid #c3ccd2;
+    border-radius: 4px;
+    background: #fff;
+}
+
+button {
+    font: inherit;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 4px;
+    background: #1d6f8a;
+    color: #fff;
+    cursor: pointer;
+}
+button:hover { background: #155468; }
+
+.status {
+    width: 100%;
+    color: #7a868e;
+    font-size: 12px;
+}
+
+.error {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: #fdecea;
+    color: #b03a2e;
+}
+
+/* Aktuelle Messung: kleine Wertereihe */
+.values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 32px;
+}
+.values div { display: flex; flex-direction: column; }
+.values > div > span { font-size: 12px; color: #66737c; }
+.values b { font-size: 18px; font-weight: 600; }
+.values .big { font-size: 26px; }
+
+/* Tabelle */
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 8px;
+    font-size: 12px;
+    color: #4c5a63;
+    border-bottom: 2px solid #dde3e7;
+}
+
+td {
+    padding: 6px 8px;
+}
+
+tbody tr:nth-child(even) { background: #f6f8f9; }
+
+.empty {
+    text-align: center;
+    color: #7a868e;
+    padding: 16px;
+}
+
+/* Warnstufen-Farben laut Aufgabe: NORMAL gruen, WARNING orange, CRITICAL rot, UNKNOWN grau */
+.level {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+}
+.NORMAL   { background: #2e7d32; }
+.WARNING  { background: #e67e22; }
+.CRITICAL { background: #c0392b; }
+.UNKNOWN  { background: #8a949a; }
