@@ -1,7 +1,7 @@
 package com.example.floodmonitor.controller;
 
 import com.example.floodmonitor.model.Station;
-import com.example.floodmonitor.service.SimulationService;
+import com.example.floodmonitor.service.StationService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,20 +15,21 @@ import java.util.List;
 @RequestMapping("/api/v1")
 public class StationController {
 
-    private final SimulationService simulationService;
+    // Der Controller nimmt nur HTTP-Anfragen an und gibt sie an den Service weiter.
+    private final StationService stationService;
 
-    public StationController(SimulationService simulationService) {
-        this.simulationService = simulationService;
+    public StationController(StationService stationService) {
+        this.stationService = stationService;
     }
 
     @GetMapping("/stations")
     public List<Station> getStations() {
-        return simulationService.getAllStations();
+        return stationService.getAllStations();
     }
 
     @GetMapping("/stations/{id}")
     public ResponseEntity<Station> getStationById(@PathVariable String id) {
-        return simulationService.getStationById(id)
+        return stationService.getStationById(id)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
     }
