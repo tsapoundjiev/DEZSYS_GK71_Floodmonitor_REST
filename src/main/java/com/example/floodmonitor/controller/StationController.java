@@ -1,36 +1,45 @@
 package com.example.floodmonitor.controller;
 
 import com.example.floodmonitor.model.Station;
+import com.example.floodmonitor.model.StationList;
 import com.example.floodmonitor.service.StationService;
-
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
+/**
+ * Endpunkte fuer die Messstationen.
+ *
+ * produces = JSON und XML: Spring waehlt anhand des Accept-Headers das Format
+ * (Content Negotiation). JSON steht zuerst und ist damit der Standard, wenn der Client
+ * keinen Accept-Header schickt. Bei jedem anderen Format (z.B. text/plain) -> 406.
+ *
+ * Der Controller enthaelt keine Logik - er reicht nur an den Service weiter.
+ */
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping(value = "/api/v1", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
 public class StationController {
 
-    // Der Controller nimmt nur HTTP-Anfragen an und gibt sie an den Service weiter.
     private final StationService stationService;
 
     public StationController(StationService stationService) {
         this.stationService = stationService;
     }
 
+    // GET /api/v1/stations?river=Donau&isActive=true&warningLevel=CRITICAL  (alle Filter optional)
     @GetMapping("/stations")
-    public List<Station> getStations() {
-        return stationService.getAllStations();
+    public StationList getStations(@RequestParam(name = "river", required = false) String river,
+                                   @RequestParam(name = "isActive", required = false) Boolean isActive,
+                                   @RequestParam(name = "warningLevel", required = false) String warningLevel) {
+        return new StationList(stationService.getStations(river, isActive, warningLevel));
     }
 
-    @GetMapping("/stations/{id}")
-    public ResponseEntity<Station> getStationById(@PathVariable String id) {
-        return stationService.getStationById(id)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
+    // GET /api/v1/stations/ST-001
+    @GetMapping("/stations/{stationId}")
+    public Station getStation(@PathVariable("stationId") String stationId) {
+        return stationService.getStation(stationId);
     }
 }
