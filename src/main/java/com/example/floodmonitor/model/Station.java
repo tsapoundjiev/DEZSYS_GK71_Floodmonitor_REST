@@ -1,9 +1,12 @@
 package com.example.floodmonitor.model;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+
 /**
  * Eine Messstation an einem Fluss.
  * Alle Wasserstaende sind in Zentimetern (cm).
  */
+@JacksonXmlRootElement(localName = "station")
 public class Station {
     private String id;
     private String name;
@@ -14,6 +17,9 @@ public class Station {
     private double criticalWaterLevel;
     private boolean isActive;
     private StationStatus status;
+    // Aktuelle Warnstufe. Wird bei jeder Anfrage vom Server neu berechnet (StationService),
+    // der Client kann sie nie setzen.
+    private WarningLevel warningLevel = WarningLevel.UNKNOWN;
 
     public Station() {}
 
@@ -53,4 +59,7 @@ public class Station {
 
     public StationStatus getStatus() { return status; }
     public void setStatus(StationStatus status) { this.status = status; }
+
+    public WarningLevel getWarningLevel() { return warningLevel; }
+    public void setWarningLevel(WarningLevel warningLevel) { this.warningLevel = warningLevel; }
 }

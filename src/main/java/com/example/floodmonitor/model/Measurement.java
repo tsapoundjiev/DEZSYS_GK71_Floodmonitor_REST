@@ -1,10 +1,13 @@
 package com.example.floodmonitor.model;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+
 import java.time.Instant;
 
 /**
  * Ein einzelner Messwert einer Station zu einem bestimmten Zeitpunkt.
  */
+@JacksonXmlRootElement(localName = "measurement")
 public class Measurement {
     private String stationId;
     private Instant timestamp;     // Zeitpunkt in UTC, z.B. 2026-05-01T10:15:00Z
